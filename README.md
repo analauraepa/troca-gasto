@@ -101,4 +101,65 @@ npm run dev
 
 Acesse [http://localhost:3000](http://localhost:3000).
 
+## Cadastro de usuários e logout
 
+Módulo adicionado depois do restante do projeto. Cobre **apenas** o cadastro de novos usuários e o botão de sair; o login ainda não existe.
+
+### O que faz
+
+- **Página `/cadastro`:** formulário com nome, e-mail, senha e confirmação de senha. A página não mostra o cabeçalho/menu do app (é uma página pública).
+- **Validação na tela** (Zod + React Hook Form): nome só com letras e espaços; e-mail válido; senha com no mínimo 8 caracteres, pelo menos uma letra e um número; as duas senhas iguais. Essa validação é conforto para o usuário; a que vale de verdade é a do Supabase Auth.
+- **Criação do usuário** com `supabase.auth.signUp`. A senha vai direto para o Supabase Auth (guardada com hash); nenhuma tabela nossa guarda senha. O **nome** fica em `user_metadata` do usuário, porque o projeto **não tem tabela de perfil**.
+- **E-mail já cadastrado:** a tela mostra a mesma mensagem neutra do cadastro novo. É proposital (evita descobrir quais e-mails têm conta). Para mostrar "e-mail já cadastrado", troque o texto em `cadastro.service.ts`.
+- **Confirmação de e-mail:** o código funciona com **Confirm email** ligado ou desligado no Supabase.
+- **Botão "Sair"** no menu: encerra só a sessão deste navegador (`signOut({ scope: "local" })`) e recarrega a página em `/cadastro`.
+
+### Arquivos
+
+Novos:
+
+| Arquivo | Função |
+|---|---|
+| `src/app/cadastro/page.tsx` | Página `/cadastro` |
+| `src/components/CadastroForm.tsx` | Formulário, erros, carregando, sucesso e falha |
+| `src/lib/cadastro.schema.ts` | Regras de validação (Zod + RegExp) |
+| `src/services/cadastro.service.ts` | Chamada ao Supabase e tratamento de erros |
+| `src/services/logout.service.ts` | Função `sair()` |
+| `src/components/BotaoLogout.tsx` | Botão "Sair" |
+| `src/components/Cabecalho.tsx` | Cabeçalho que não aparece em páginas públicas (lista `ROTAS_PUBLICAS`) |
+
+Alterados:
+
+| Arquivo | Mudança |
+|---|---|
+| `src/app/layout.tsx` | O `<header>` virou `<Cabecalho />` |
+| `src/components/Nav.tsx` | Acrescentado o `<BotaoLogout />` |
+| `package.json` | Novas dependências: `react-hook-form`, `zod`, `@hookform/resolvers` |
+
+Depois de atualizar o código, rode `npm install` para instalar as dependências novas.
+
+### Configuração no Supabase
+
+O projeto Supabase é **compartilhado**: mudar uma configuração afeta todo mundo. Avise o grupo antes de alterar:
+
+- **Authentication > Sign In / Providers > Email:** se **Confirm email** está ligado.
+- **Authentication > URL Configuration:** a **Site URL** (para onde o link do e-mail de confirmação leva).
+- O envio de e-mail padrão do Supabase tem limite baixo e só entrega para e-mails da equipe do projeto. Para outros e-mails, é preciso configurar um SMTP próprio.
+
+### Como testar
+
+1. `npm run dev` e abra `http://localhost:3000/cadastro`.
+2. Envie o formulário vazio: devem aparecer erros em todos os campos, sem enviar nada.
+3. Cadastre um e-mail novo: aparece a mensagem de sucesso e o usuário surge em **Authentication > Users**.
+4. Repita o mesmo e-mail: a mensagem é a mesma e **não** aparece usuário duplicado.
+5. Clique em **Sair** (com o cabeçalho visível, por exemplo em `/extrato`).
+
+### Limitações conhecidas (importante para o grupo)
+
+- **`loginTestUser()` sobrescreve qualquer sessão.** `useExtrato` e `useFatura` entram com a conta de teste a cada busca. Quem se cadastra ou sai é trocado pela conta de teste ao abrir Resumo, Extrato ou Fatura. Por isso cadastro e logout ainda não têm efeito visível no app. Só se resolve quando o login real substituir essa função.
+- **`signOut()` do `loginTestUser()` não define `scope`.** O padrão do Supabase é `global`, que derruba as sessões do usuário em todos os aparelhos. Se o grupo compartilha a conta de teste, isso pode derrubar a sessão de outra pessoa. Não foi testado na prática.
+- **Nenhuma rota é protegida.** Qualquer pessoa abre `/extrato`; quem protege os dados é só o RLS do banco.
+- **Não existe tela de login.** Depois do cadastro, a única forma de entrar é o link do e-mail de confirmação.
+- **Credenciais de teste em `NEXT_PUBLIC_*`** ficam expostas no JavaScript do navegador. Não publique o site assim.
+- **Não há tratamento no app para a volta do link de confirmação** (rota de callback).
+- Para esconder o cabeçalho em outras páginas públicas (como `/login`), acrescente a rota em `ROTAS_PUBLICAS`, em `src/components/Cabecalho.tsx`.
