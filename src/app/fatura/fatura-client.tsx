@@ -4,57 +4,42 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
 import FaturaCard from "@/components/FaturaCard";
-import { useFatura, faturaKey } from "@/hooks/useFatura";
+import { useFatura, useUploadFatura, useDeleteFatura } from "@/hooks/useFatura";
 
 import { uploadFatura, deleteFatura } from "@/services/fatura.service";
 
 export default function FaturaClient() {
-    const queryClient = useQueryClient()
-    const { 
+    const {
         data: faturas = [],
         isLoading,
         error
     } = useFatura();
+    const uploadFaturaMutation = useUploadFatura();
+    const deleteFaturaMutation = useDeleteFatura();
 
-    const [deleting, setDeleting] = useState(false);
-    const [uploading, setUploading] = useState(false);
-
-    async function handleUpload(event:React.ChangeEvent<HTMLInputElement>) {
+    async function handleUpload(event: React.ChangeEvent<HTMLInputElement>) {
         const file = event.target.files?.[0];
 
         if (!file) return;
 
         try {
-            setUploading(true);
-            const novasFaturas = await uploadFatura(file);
-
-            queryClient.setQueryData(faturaKey,novasFaturas);
-
-        }  catch (err) {
+            await uploadFaturaMutation.mutateAsync(file);
+        } catch (err) {
             console.error(err);
             alert('Não foi possível enviar a fatura. Verifique o formato do arquivo e o banco de origem.');
-
         } finally {
-            setUploading(false);
             event.target.value = '';
         }
     }
 
     async function handleDelete() {
-        if (!window.confirm('Deseja remover este cartão?')) return;
+        if (!window.confirm('Deseja remover esta fatura?')) return;
 
         try {
-            setDeleting(true);
-            await deleteFatura();
-
-            queryClient.setQueryData(faturaKey,[]);
-
+            await deleteFaturaMutation.mutateAsync();
         } catch (err) {
             console.error(err);
-            alert('Não foi possível excluir o banco.')
-
-        } finally {
-            setDeleting(false);
+            alert('Não foi possível excluir a fatura.');
         }
     }
 
@@ -83,9 +68,9 @@ export default function FaturaClient() {
                 <label htmlFor="uploadExtrato" aria-label="Atualizar" className="cursor-pointer rounded-lg p-1 text-teal-800 hover:text-teal-600">
                     <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg>
                 </label>
-                <input type="file" id="uploadExtrato" accept=".csv" className="hidden" onChange={handleUpload} disabled={uploading}/>
+                <input type="file" id="uploadExtrato" accept=".csv" className="hidden" onChange={handleUpload} disabled={uploadFaturaMutation.isPending}/>
                 {faturas.length !== 0 && (
-                    <button type="button" aria-label="Remover" onClick={handleDelete} disabled={deleting} className="cursor-pointer rounded-lg p-1 text-teal-800  hover:text-teal-600 disabled:cursor-not-allowed disabled:opacity-50">
+                    <button type="button" aria-label="Remover" onClick={handleDelete} disabled={deleteFaturaMutation.isPending} className="cursor-pointer rounded-lg p-1 text-teal-800  hover:text-teal-600 disabled:cursor-not-allowed disabled:opacity-50">
                         <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4h6v3"/></svg>
                     </button>
                 )}
