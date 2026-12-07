@@ -1,45 +1,84 @@
-// arquivo que recebe os dados do CadastroForm e 
-// valida se os dados estão de acordo com a regras de validação por meio do Zod
+// =============================================================================
+// src/lib/cadastro.schema.ts
+//
+// PARA QUE SERVE ESTE ARQUIVO?
+// Aqui ficam as REGRAS do formulário de cadastro, escritas uma única vez com Zod.
+// O formulário (CadastroForm.tsx) entrega os dados digitados a este "schema"
+// (esquema) e ele responde: "está válido" ou "estes campos têm estes erros".
+//
+// POR QUE EM ARQUIVO SEPARADO?
+// Separar regras (aqui) da tela (CadastroForm) deixa cada arquivo com uma só
+// responsabilidade. Se a regra da senha mudar, você mexe só aqui.
+//
+// IMPORTANTE: validação no navegador melhora a experiência, mas NÃO é segurança.
+// Quem pode burlar o navegador pula essas regras. A validação que vale de verdade
+// (ex.: tamanho mínimo da senha) é a do Supabase Auth, no servidor.
+// =============================================================================
 
-import {z} from "zod"
+import { z } from "zod";
 
-// esse regex serve para aceitação de caracteres, números e caracteres especiais não são permitidos
-const REGEX_NOME = /^[A-Za-zÀ-ÖØ-öø-ÿ\s'.-]+$/
+// ---------------------------------------------------------------------------
+// EXPRESSÕES REGULARES (RegExp)
+// Uma RegExp descreve um padrão de texto. O método .test(texto) devolve true/false.
+// Exemplo: /\d/.test("abc1") → true (tem um dígito); /\d/.test("abc") → false.
+// ---------------------------------------------------------------------------
 
-//os regex abaixo são para senhas
-const REGEX_TEM_LETRA = /[A-Za-z]/
-const REGEX_TEM_NUMERO = /\d/
+// Nome: só letras (com acentos), espaços, apóstrofo, ponto e hífen.
+//   ^ e $       → o texto INTEIRO precisa obedecer ao padrão (do início ao fim)
+//   [ ... ]     → "um destes caracteres"
+//   A-Za-z      → letras sem acento; À-ÖØ-öø-ÿ → letras acentuadas (á, ç, ã, ü...)
+//   \s          → espaço
+//   +           → uma ou mais vezes
+const REGEX_NOME = /^[A-Za-zÀ-ÖØ-öø-ÿ\s'.-]+$/;
 
-// z.object = regras de validação de um objetos, 
-// nesse caso, os dados do formulário.
-export const cadastroSchema = z.object ({
-    // regras para nome
-    nome: z.string().trim()
-    .min(2, 'Informe no mínimo 2 caracteres.')
-    .max(80, "O nome pode ter no máximo 80 caracteres.")
-    .regex(REGEX_NOME, "Use apenas letras e espaços no nome."),
+// Senha: precisa de pelo menos uma letra e pelo menos um número.
+const REGEX_TEM_LETRA = /[A-Za-z]/;
+const REGEX_TEM_NUMERO = /\d/; // \d = qualquer dígito de 0 a 9
 
-    // regras para email, .email verifica se o texto possui um formato de email válido.
-    email: z.string().trim()
-    .toLowerCase()
-    .min(1, "Informe seu email.")
-    .email("Informe um email válido."),
+// ---------------------------------------------------------------------------
+// O SCHEMA
+// z.object({...}) descreve um objeto com vários campos. Cada campo encadeia
+// regras: z.string() ("é texto") + .min(...) + .regex(...) ... A mensagem passada
+// em cada regra é exatamente o que aparecerá na tela quando ela falhar.
+// As regras rodam na ordem; o formulário mostra a primeira que falhar.
+// ---------------------------------------------------------------------------
+export const cadastroSchema = z
+  .object({
+    nome: z
+      .string()
+      .trim() // remove espaços das pontas: "  Ana " vira "Ana"
+      .min(2, "Informe seu nome (mínimo de 2 letras).")
+      .max(80, "O nome pode ter no máximo 80 caracteres.")
+      .regex(REGEX_NOME, "Use apenas letras e espaços no nome."),
 
-    senha: z.string()
-    .min(8, "A senha deve ter no mínimo 8 caracteres.")
-    .regex(REGEX_TEM_LETRA, "A senha deve ter ao menos uma letra.")
-    .regex(REGEX_TEM_NUMERO, "A senha deve ter ao menos um número."),
+    email: z
+      .string()
+      .trim()
+      .toLowerCase() // "Ana@Email.com" e "ana@email.com" são o mesmo e-mail
+      .min(1, "Informe seu e-mail.") // sem isso, campo vazio diria "e-mail inválido"
+      .email("Informe um e-mail válido."),
 
-    confirmarSenha : z.string().min(1, "Confirme sua senha.")
-})
+    senha: z
+      .string()
+      .min(8, "A senha deve ter pelo menos 8 caracteres.")
+      .regex(REGEX_TEM_LETRA, "A senha deve ter pelo menos uma letra.")
+      .regex(REGEX_TEM_NUMERO, "A senha deve ter pelo menos um número."),
+    // Não usamos .trim() na senha de propósito: espaço pode fazer parte dela.
 
-    // .REFINE compara campos entre si.
-    // PATH significa 
-    .refine((dados) => dados.senha === dados.confirmarSenha , {
-        message : "As senhas não são iguais.",
-        path: ["confirmarSenha"]
-    })
+    confirmarSenha: z.string().min(1, "Confirme sua senha."),
+  })
+  // .refine compara CAMPOS ENTRE SI, o que regras de um campo só não conseguem.
+  // `path` diz em qual campo o erro deve aparecer.
+  .refine((dados) => dados.senha === dados.confirmarSenha, {
+    message: "As senhas não conferem.",
+    path: ["confirmarSenha"],
+  });
 
-
-// exporta-se o tipo dos dados do formulário. o z.infer<> faz a criação do tipo automaticamente e verifica se os dados de entrada estão de acordo com as regras.
-export type CadastroFormData = z.infer<typeof cadastroSchema>
+// ---------------------------------------------------------------------------
+// TIPO TYPESCRIPT GERADO A PARTIR DO SCHEMA
+// z.infer<typeof ...> "lê" o schema e cria o tipo automaticamente:
+//   { nome: string; email: string; senha: string; confirmarSenha: string }
+// Vantagem: regra e tipo nunca ficam fora de sincronia, pois vêm da mesma fonte.
+// (`export type` só existe para o TypeScript; some quando o código é compilado.)
+// ---------------------------------------------------------------------------
+export type CadastroFormData = z.infer<typeof cadastroSchema>;
