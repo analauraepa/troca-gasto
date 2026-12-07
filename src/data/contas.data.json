@@ -1,17 +1,23 @@
 [
     {
+        "id": 1,
         "nome": "Cagepa",
         "valor": 350.51,
-        "pago": false
+        "vencimento": "2026-12-10",
+        "paga": false
     },
     {
+        "id": 2,
         "nome": "Energisa",
         "valor": 430.02,
-        "pago": false
+        "vencimento": "2026-12-15",
+        "paga": false
     },
     {
+        "id": 3,
         "nome": "Unimed",
         "valor": 380.62,
-        "pago": true
+        "vencimento": "2026-12-20",
+        "paga": true
     }
 ]

@@ -6,9 +6,10 @@ import { useExtrato } from '@/hooks/useExtrato';
 import { useFatura } from '@/hooks/useFatura';
 
 import contasJson from "@/data/contas.data.json";
-import type { Conta } from "@/types/conta.type";
+import type { Conta } from "@/types/contaFixa.type";
 
 const contas: Conta[] = contasJson;
+const contasAPagar = contas.filter((contas) => !contas.paga).reduce((acc, conta) => acc + conta.valor, 0)
 
 export default function ResumoPage() {
     const { data: extratos = [], isLoading: loadingExtrato } = useExtrato();
@@ -105,7 +106,12 @@ export default function ResumoPage() {
 
                     <Link href="/contas" className="rounded-3xl bg-white p-5 ring-1 ring-slate-200 transition hover:ring-teal-700 sm:p-6">
                         <h2 className="font-bold text-teal-950">Contas a pagar</h2>
-                        <p className="mt-3 text-2xl font-extrabold text-teal-900 sm:text-3xl">{contas.filter((conta) => conta.pago === false).reduce((acc,conta) => acc + conta.valor,0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</p>
+                        <p className="mt-3 text-2xl font-extrabold text-teal-900 sm:text-3xl">
+                            {contasAPagar.toLocaleString("pt-BR", {
+                                style: "currency",
+                                currency: "BRL"
+                            })}
+                        </p>
                     </Link>
                 </aside>
             </div>
