@@ -77,7 +77,7 @@ export default function CadastroForm(){
         // O >mode : "onTouched"< define que o erro só será apresentado quando a pessoa sair do campo, para que o erro não seja acionado no primeiro caractere.
         resolver: zodResolver(cadastroSchema),
         mode: "onTouched",
-        defaultValues: {nome: ""}
+        defaultValues: {nome: "", email: "", senha: "", confirmarSenha: ""}
     });
 
     async function aoEnviar(dados : CadastroFormData) {
@@ -105,7 +105,6 @@ export default function CadastroForm(){
         }
 
     return (
-        <>
         <form onSubmit={handleSubmit(aoEnviar)} noValidate>
             {/* o HANDLESUBIMT impede o carregamento da página e roda o zod.*/}
             {/* NOVALIDATE impede a validaçao nativa do navegador.*/}
@@ -124,17 +123,17 @@ export default function CadastroForm(){
             <Campo 
             id="confirmarSenha" label="Confirmar Senha" type="password" autoComplete="new-password" erro={errors.confirmarSenha?.message} {...register("confirmarSenha")}/>
 
+            {/* o aviso e o botão precisam ficar DENTRO do form: um botão type="submit" só dispara o onSubmit do form em que ele está.*/}
+            {aviso && (
+                <p role="status" className={aviso.ok ? "text-teal-700" : "text-rose-600"}>
+                    {aviso.mensagem}
+                </p>
+            )}
+
             <button type="submit" disabled={isSubmitting} className="w-full cursor-pointer rounded-xl bg-teal-900 px-4 py-3 font-bold text-white transition hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-50">
                 {isSubmitting? "Cadastrando..." : "Criar conta"}
             </button>
         </form>
-
-        {aviso && (
-            <p role="status" className={aviso.ok ? "text-teal-700" : "text-rose-600"}>
-                {aviso.mensagem}
-            </p>
-        )}
-        </>
     );
     
 }

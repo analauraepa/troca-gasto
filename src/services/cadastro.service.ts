@@ -15,8 +15,9 @@ const MENSAGEM_NEUTRA =
 
 // fun responsável por criar um novo usuário no supabase auth. É uma função assíncrona pq pode demorar um tempo para  comuninicação do supabase ser concluída.
 //o omit é usado para excluir uma propriedade de um tipo (CadastroFormData)
+// o ": Promise<ResultadoCadastro>" diz que a função sempre devolve { ok, mensagem }. Se algum return esquecer um dos dois, o TypeScript avisa.
 export async function cadastrarUsuario({
-    nome, email, senha}: Omit<CadastroFormData, "confirmarSenha">){
+    nome, email, senha}: Omit<CadastroFormData, "confirmarSenha">): Promise<ResultadoCadastro> {
 
         const supabase = createClient()
         
@@ -35,8 +36,9 @@ export async function cadastrarUsuario({
         if (error){
 
             // error.code é o código de identificação do erro que aconteceu que é umas das propriedades do obj error.
+            // atenção: o texto do case precisa ser IGUAL ao código do Supabase. Se tiver uma letra diferente, cai no default.
             switch (error.code){
-                case "user_already_exist": return {ok: true, mensagem: MENSAGEM_NEUTRA};
+                case "user_already_exists": return {ok: true, mensagem: MENSAGEM_NEUTRA};
 
                 // regras de senha do prórpio supa
                 case "weak_password": return {ok: false, mensagem: "Senha fraca demais. Escolha uma senha mais forte."};
@@ -45,7 +47,7 @@ export async function cadastrarUsuario({
 
                 case "over_email_send_rate_limit": case "over_request_rate_limit" : return { ok: false, mensagem: "Muitas tentativas em pouco tempo. Aguarde alguns minutos e tente denovo."};
 
-                case "singup_disabled": return {ok: false, mensagem: "Novos cadastros estão desativados no momento."};
+                case "signup_disabled": return {ok: false, mensagem: "Novos cadastros estão desativados no momento."};
 
                 default:
                     console.log("erro no cadastro", error)
