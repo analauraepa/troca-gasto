@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import BotaoLogout from "./BotaoLogout";
 import { usePathname } from "next/navigation";
 
 const links = [
@@ -21,6 +22,7 @@ export default function Nav() {
                     <Link key={href} href={href} aria-current={active ? "page" : undefined} className={`rounded-full px-3 py-2 sm:px-4 ${active ? "bg-teal-900 text-white" : "text-slate-600 hover:bg-teal-50 hover:text-teal-900"}`}>{label}</Link>
                 );
             })}
+            <BotaoLogout />
         </nav>
     );
 }
