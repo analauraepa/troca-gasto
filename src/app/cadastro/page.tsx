@@ -2,6 +2,7 @@
 // essa página define apenas o título da aba e a moldura visual, e coloca o formulário
 // dentro. O cabeçalho do site vem de layout.tsx. 
 
+import Link from "next/link";
 import CadastroForm from "@/components/CadastroForm"
 
 export default function CadastroPage(){
@@ -12,6 +13,11 @@ export default function CadastroPage(){
         Cadastre-se para acompanhar suas finanças no Troca-Gasto.
       </p>
       <CadastroForm />
+      {/* este link facilita a troca para login quando a pessoa já possui uma conta. */}
+      <p className="mt-6 text-center text-sm text-slate-600">
+        Já tem uma conta?{" "}
+        <Link href="/login" className="font-semibold text-teal-800 hover:underline">Faça login</Link>
+      </p>
     </section>
     )
 }

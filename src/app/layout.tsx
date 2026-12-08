@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
-import { Manrope } from "next/font/google";
 // [CABECALHO] Imports de Link e Nav removidos: agora moram em Cabecalho.tsx.
 // Importamos o componente novo, que desenha o cabeçalho (ou nada, em páginas públicas).
 import Cabecalho from "@/components/Cabecalho";
+import { Manrope, Geist } from "next/font/google";
 import "./globals.css";
 import QueryProvider from '@/providers/QueryProvider';
+import { cn } from "@/lib/utils";
+
+const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 const manrope = Manrope({
     variable: "--font-manrope",
@@ -18,7 +21,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
     return (
-        <html lang="pt-BR" className={`${manrope.variable} h-full antialiased`}>
+        <html lang="pt-BR" className={cn("h-full", "antialiased", manrope.variable, "font-sans", geist.variable)}>
             <body className="flex min-h-full flex-col bg-slate-100 font-[family-name:var(--font-manrope)] text-slate-800">
                 {/* [CABECALHO] Antes: o <header> inteiro estava escrito aqui.
                     Agora: uma linha. A regra "esconder em /cadastro" está em Cabecalho.tsx. */}
