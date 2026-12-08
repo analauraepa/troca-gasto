@@ -33,15 +33,14 @@ function Campo({label, erro, id, ...inputProps}:CampoProps) {
     return (
         <div>
             {/* o htmlfor recebe o id do input que será ligado ao label*/}
-            <label htmlFor={id} className="mb-1 block text-sm font-semibold text-teal-950">
+            <label htmlFor={id} className="mb-1 block text-sm font-semibold text-slate-800">
                 {label}
             </label>
 
              {/* o atributo de aria-invalid informa se existe um erro e o aria-describedby associa o campo à uma mensagem de erro */}
             <input id={id} 
             aria-invalid={erro ? true : undefined}
-            aria-describedby={erro? `${id}-erro` : undefined} className={`w-full rounded-xl border bg-white px-4 py-2.5 text-slate-800 outline-none transition focus:ring-2 focus:ring-teal-700 ${
-                erro ? "border-rose-400" : "border-slate-300"}`}
+            aria-describedby={erro? `${id}-erro` : undefined} className="form-control"
                 
             {...inputProps}
             />
@@ -105,7 +104,8 @@ export default function CadastroForm(){
         }
 
     return (
-        <form onSubmit={handleSubmit(aoEnviar)} noValidate>
+        <form onSubmit={handleSubmit(aoEnviar)} noValidate className="space-y-4">
+            {/* os estilos dos campos ficam centralizados; o fluxo do cadastro permanece igual. */}
             {/* o HANDLESUBIMT impede o carregamento da página e roda o zod.*/}
             {/* NOVALIDATE impede a validaçao nativa do navegador.*/}
             {/* o >>{...register("nome")}<< é importante para o RHF conecte o input com o formulário e faça o acompanhamento e validação do dados digitados*/}
@@ -125,12 +125,12 @@ export default function CadastroForm(){
 
             {/* o aviso e o botão precisam ficar DENTRO do form: um botão type="submit" só dispara o onSubmit do form em que ele está.*/}
             {aviso && (
-                <p role="status" className={aviso.ok ? "text-teal-700" : "text-rose-600"}>
+                <p role="status" className={`rounded-xl p-3 text-sm ${aviso.ok ? "bg-emerald-50 text-emerald-800" : "bg-rose-50 text-rose-700"}`}>
                     {aviso.mensagem}
                 </p>
             )}
 
-            <button type="submit" disabled={isSubmitting} className="w-full cursor-pointer rounded-xl bg-teal-900 px-4 py-3 font-bold text-white transition hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-50">
+            <button type="submit" disabled={isSubmitting} className="button-primary w-full">
                 {isSubmitting? "Cadastrando..." : "Criar conta"}
             </button>
         </form>

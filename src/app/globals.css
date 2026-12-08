@@ -6,9 +6,8 @@ html,
 body {
     min-height: 100%;
     width: 100%;
-    background: #f8fafc;
-    background-color: #f8fafc;
-    color: #0f172a;
+    background: #f4f8f8;
+    color: #19333d;
 }
 
 body {
@@ -16,38 +15,114 @@ body {
 }
 
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
+    /* tons compartilhados mantêm botões, campos e componentes shadcn consistentes. */
+    --background: oklch(0.98 0.008 205);
+    --foreground: oklch(0.25 0.035 225);
     --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
+    --card-foreground: oklch(0.25 0.035 225);
     --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.25 0.035 225);
+    --primary: oklch(0.49 0.12 164);
+    --primary-foreground: oklch(0.99 0.01 165);
+    --secondary: oklch(0.95 0.018 210);
+    --secondary-foreground: oklch(0.31 0.055 215);
+    --muted: oklch(0.96 0.012 210);
+    --muted-foreground: oklch(0.53 0.025 220);
+    --accent: oklch(0.94 0.035 180);
+    --accent-foreground: oklch(0.3 0.07 195);
     --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
+    --border: oklch(0.9 0.018 205);
+    --input: oklch(0.9 0.018 205);
+    --ring: oklch(0.62 0.11 174);
+    --chart-1: oklch(0.55 0.13 164);
+    --chart-2: oklch(0.55 0.1 218);
+    --chart-3: oklch(0.69 0.1 177);
+    --chart-4: oklch(0.7 0.12 75);
+    --chart-5: oklch(0.62 0.15 28);
+    --radius: 0.875rem;
+    --sidebar: oklch(0.985 0.008 205);
+    --sidebar-foreground: oklch(0.25 0.035 225);
+    --sidebar-primary: oklch(0.49 0.12 164);
+    --sidebar-primary-foreground: oklch(0.99 0.01 165);
+    --sidebar-accent: oklch(0.95 0.018 210);
+    --sidebar-accent-foreground: oklch(0.31 0.055 215);
+    --sidebar-border: oklch(0.9 0.018 205);
+    --sidebar-ring: oklch(0.62 0.11 174);
+}
+
+.surface-card {
+    border: 1px solid #e1e9eb;
+    border-radius: 1.25rem;
+    background: #fff;
+    box-shadow: 0 4px 16px -12px rgb(22 51 61 / 22%);
+}
+
+.form-control {
+    width: 100%;
+    border: 1px solid #d5e0e3;
+    border-radius: 0.75rem;
+    background: #fff;
+    padding: 0.7rem 0.9rem;
+    color: #19333d;
+    outline: none;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.form-control:focus {
+    border-color: #25866f;
+    box-shadow: 0 0 0 3px rgb(37 134 111 / 13%);
+}
+
+.form-control[aria-invalid="true"] {
+    border-color: #e11d48;
+}
+
+.form-control.with-prefix {
+    padding-left: 3rem;
+}
+
+.button-primary,
+.button-secondary {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.75rem;
+    padding: 0.65rem 1rem;
+    font-weight: 700;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.button-primary {
+    background: #16765f;
+    color: #fff;
+}
+
+.button-primary:hover:not(:disabled) {
+    background: #105f50;
+}
+
+.button-primary:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.button-secondary {
+    border: 1px solid #d5e0e3;
+    background: #fff;
+    color: #31505b;
+}
+
+.button-secondary:hover:not(:disabled) {
+    border-color: #b6d2cc;
+    background: #f2f8f6;
+}
+
+.button-primary:focus-visible,
+.button-secondary:focus-visible {
+    outline: 3px solid rgb(37 134 111 / 35%);
+    outline-offset: 2px;
 }
 
 .dark {

@@ -23,7 +23,7 @@ export default function ResumoPage() {
     });
 
     if (loadingExtrato || loadingFatura || loadingContas) {
-        return <p>Carregando...</p>
+        return <p role="status" className="rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-600 shadow-sm">Carregando seu resumo...</p>
     }
 
     const balanco = extratos.reduce((acc, extrato) => acc + extrato.valor, 0);
@@ -40,23 +40,24 @@ export default function ResumoPage() {
 
     return (
         <>
-            <section className="flex flex-wrap items-end justify-between gap-6 rounded-3xl bg-teal-950 p-6 text-white sm:p-8">
+            {/* o painel escuro destaca o saldo e mantém os mesmos dados do resumo atual. */}
+            <section className="flex flex-wrap items-end justify-between gap-6 rounded-2xl bg-[#123f4c] p-6 text-white shadow-sm sm:p-8">
                 <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Olá, Usuário!</h1>
                 <div className="sm:text-right">
-                    <p className="text-sm font-medium text-teal-200">Balanço do mês</p>
-                    <p className="text-3xl font-extrabold text-lime-300 sm:text-5xl">{balanco.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</p>
+                    <p className="text-sm font-medium text-emerald-100">Balanço do mês</p>
+                    <p className="text-3xl font-extrabold text-emerald-300 sm:text-5xl">{balanco.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</p>
                 </div>
             </section>
 
             <div className="mt-6 grid gap-6 lg:grid-cols-3">
-                <section className="hidden rounded-3xl bg-white p-6 ring-1 ring-slate-200 md:block lg:col-span-2">
-                    <h2 className="mb-5 font-bold text-teal-950">Entradas, saídas e fatura</h2>
+                <section className="surface-card min-w-0 p-4 sm:p-6 lg:col-span-2">
+                    <h2 className="mb-5 font-bold text-slate-900">Entradas, saídas e fatura</h2>
                     <Grafico extratos={extratos} faturas={faturas} />
                 </section>
 
                 <aside className="grid grid-cols-2 gap-3 lg:flex lg:flex-col lg:gap-4">
-                    <Link href="/extrato" className="col-span-2 rounded-3xl bg-white p-5 ring-1 ring-slate-200 transition hover:ring-teal-700 sm:p-6 lg:col-span-1">
-                        <h2 className="font-bold text-teal-950">Balanço do mês</h2>
+                    <Link href="/extrato" className="surface-card col-span-2 p-5 transition hover:border-emerald-200 hover:shadow-md sm:p-6 lg:col-span-1">
+                        <h2 className="font-bold text-slate-900">Balanço do mês</h2>
                         <p className="mt-4 flex justify-between text-sm text-slate-600">
                             <span>Entradas</span>
                             <span className="font-bold text-emerald-600">{entradas.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</span>
@@ -67,14 +68,14 @@ export default function ResumoPage() {
                         </p>
                     </Link>
 
-                    <Link href="/fatura" className="rounded-3xl bg-white p-5 ring-1 ring-slate-200 transition hover:ring-teal-700 sm:p-6">
-                        <h2 className="font-bold text-teal-950">Fatura do mês</h2>
-                        <p className="mt-3 text-2xl font-extrabold text-teal-900 sm:text-3xl">{faturasMes.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</p>
+                    <Link href="/fatura" className="surface-card p-5 transition hover:border-emerald-200 hover:shadow-md sm:p-6">
+                        <h2 className="font-bold text-slate-900">Fatura do mês</h2>
+                        <p className="mt-3 text-2xl font-extrabold text-[#176b68] sm:text-3xl">{faturasMes.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</p>
                     </Link>
 
-                    <Link href="/contas" className="rounded-3xl bg-white p-5 ring-1 ring-slate-200 transition hover:ring-teal-700 sm:p-6">
-                        <h2 className="font-bold text-teal-950">Contas a pagar</h2>
-                        <p className="mt-3 text-2xl font-extrabold text-teal-900 sm:text-3xl">
+                    <Link href="/contas" className="surface-card p-5 transition hover:border-emerald-200 hover:shadow-md sm:p-6">
+                        <h2 className="font-bold text-slate-900">Contas a pagar</h2>
+                        <p className="mt-3 text-2xl font-extrabold text-[#176b68] sm:text-3xl">
                             {erroContas ? "—" : contasAPagar.toLocaleString("pt-BR", {
                                 style: "currency",
                                 currency: "BRL"

@@ -5,9 +5,10 @@ export const metadata = { title: "Bem-vindo" };
 export default function BemVindoPage() {
     // esta rota apresenta o app a visitantes e oferece os dois caminhos de autenticação.
     return (
-        <section className="mx-auto w-full max-w-3xl rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200 sm:p-12">
-            <p className="text-sm font-bold uppercase tracking-widest text-teal-700">Troca-Gasto</p>
-            <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-teal-950 sm:text-4xl">
+        <section className="surface-card mx-auto w-full max-w-3xl p-6 sm:p-10 lg:p-12">
+            {/* a cor de destaque aproxima a página inicial da identidade verde e azul do app. */}
+            <p className="text-sm font-bold uppercase tracking-widest text-emerald-700">Troca-Gasto</p>
+            <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
                 Suas finanças, mais fáceis de acompanhar.
             </h1>
             <p className="mt-4 max-w-2xl leading-relaxed text-slate-600">
@@ -18,14 +19,14 @@ export default function BemVindoPage() {
                 {/* cadastro é a ação principal para quem ainda não tem conta. */}
                 <Link
                     href="/cadastro"
-                    className="rounded-xl bg-teal-900 px-5 py-3 font-bold text-white transition hover:bg-teal-800"
+                    className="button-primary"
                 >
                     Criar minha conta
                 </Link>
                 {/* o segundo caminho leva quem já tem conta diretamente ao login. */}
                 <Link
                     href="/login"
-                    className="rounded-xl border border-teal-900 px-5 py-3 font-bold text-teal-900 transition hover:bg-teal-50"
+                    className="button-secondary"
                 >
                     Já tenho conta · Entrar
                 </Link>

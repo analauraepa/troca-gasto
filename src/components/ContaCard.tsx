@@ -19,10 +19,10 @@ export default function ContaCard({
     const { nome, valor, paga } = conta;
 
     return (
-        <li className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl bg-white px-4 py-3 ring-1 ring-slate-200 sm:flex-nowrap sm:px-5 sm:py-4">
+        <li className="surface-card flex flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3 transition hover:shadow-md sm:flex-nowrap sm:px-5 sm:py-4">
             <span className={paga ? "h-2.5 w-2.5 rounded-full bg-emerald-400" : "h-2.5 w-2.5 rounded-full bg-rose-400"}></span>
 
-            <span className="min-w-0 flex-1 font-semibold text-teal-950">
+            <span className="min-w-0 flex-1 font-semibold text-slate-900">
                 {nome}
             </span>
 
@@ -40,7 +40,7 @@ export default function ContaCard({
                         onClick={() => onEditar(conta)}
                         aria-label={`Editar ${nome}`}
                         disabled={desabilitado}
-                        className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-teal-900 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="rounded-lg p-2 text-slate-400 transition hover:bg-emerald-50 hover:text-emerald-800 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
                             <path d="M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4"/>
@@ -52,7 +52,7 @@ export default function ContaCard({
                         onClick={() => onExcluir(conta)}
                         aria-label={`Excluir ${nome}`}
                         disabled={desabilitado}
-                        className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-teal-900 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="rounded-lg p-2 text-slate-400 transition hover:bg-rose-50 hover:text-rose-700 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
                             <path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4h6v3"/>
@@ -67,8 +67,8 @@ export default function ContaCard({
                     aria-pressed={paga}
                     disabled={desabilitado}
                     className={paga
-                    ? "inline-flex w-28 items-center justify-center rounded-full bg-emerald-50 py-2 text-sm font-bold text-emerald-700 ring-1 ring-emerald-200 hover:bg-emerald-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-lime-300"
-                    : "inline-flex w-28 items-center justify-center rounded-full bg-teal-900 py-2 text-sm font-bold text-white transition hover:bg-teal-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-lime-300"}
+                    ? "inline-flex w-28 items-center justify-center gap-1 rounded-full bg-emerald-50 py-2 text-sm font-bold text-emerald-800 ring-1 ring-emerald-200 transition hover:bg-emerald-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                    : "inline-flex w-28 items-center justify-center rounded-full bg-[#176b68] py-2 text-sm font-bold text-white transition hover:bg-[#125956] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"}
                 >
                     {paga ? "Pago" : "Pagar"}
 

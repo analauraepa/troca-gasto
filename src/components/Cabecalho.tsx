@@ -7,6 +7,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { WalletCards } from "lucide-react";
 
 import Nav from "@/components/Nav";
 
@@ -27,11 +28,16 @@ export default function Cabecalho() {
 
     // nas demais rotas, o cabeçalho e a navegação do app continuam visíveis.
     return (
-        <header className="border-b border-slate-200 bg-white">
-            <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-5 sm:py-4">
+        <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 shadow-sm backdrop-blur">
+            <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4 lg:px-8">
                 <Link href="/" className="flex items-center gap-3">
-                    <span className="grid h-9 w-9 place-items-center rounded-xl bg-teal-900 text-lg font-extrabold text-lime-300">TG</span>
-                    <span className="text-lg font-extrabold tracking-tight text-teal-950">Troca-Gasto</span>
+                    <span className="grid size-10 place-items-center rounded-xl bg-emerald-700 text-white shadow-sm">
+                        <WalletCards size={20} aria-hidden="true" />
+                    </span>
+                    <span>
+                        <span className="block text-lg font-extrabold tracking-tight text-slate-900">Troca-Gasto</span>
+                        <span className="hidden text-[10px] font-semibold uppercase tracking-wider text-slate-500 sm:block">Finanças organizadas</span>
+                    </span>
                 </Link>
                 <Nav />
             </div>

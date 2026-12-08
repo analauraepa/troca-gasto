@@ -27,7 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                     Agora: uma linha. A regra "esconder em /cadastro" está em Cabecalho.tsx. */}
                 <Cabecalho />
 
-                <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-5 sm:py-8">
+                <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
                     <QueryProvider>{children}</QueryProvider>
                 </main>
             </body>

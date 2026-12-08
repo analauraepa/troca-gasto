@@ -16,12 +16,12 @@ type CampoProps = React.ComponentProps<"input"> & { label: string; erro?: string
 function Campo({ label, erro, id, ...inputProps }: CampoProps) {
     return (
         <div className="mb-4">
-            <label htmlFor={id} className="mb-1 block text-sm font-semibold text-teal-950">{label}</label>
+            <label htmlFor={id} className="mb-1 block text-sm font-semibold text-slate-800">{label}</label>
             <input
                 id={id}
                 aria-invalid={erro ? true : undefined}
                 aria-describedby={erro ? `${id}-erro` : undefined}
-                className={`w-full rounded-xl border bg-white px-4 py-2.5 text-slate-800 outline-none transition focus:ring-2 focus:ring-teal-700 ${erro ? "border-rose-400" : "border-slate-300"}`}
+                className="form-control"
                 {...inputProps}
             />
             {erro && <p id={`${id}-erro`} className="mt-1 text-sm text-rose-600">{erro}</p>}
@@ -69,18 +69,19 @@ export default function LoginForm() {
 
     return (
         <>
+            {/* os campos compartilham o mesmo estilo sem alterar validação nem autenticação. */}
             <form onSubmit={handleSubmit(aoEnviar)} noValidate>
                 <Campo id="email" label="E-mail" type="email" autoComplete="email" erro={errors.email?.message} {...register("email")} />
                 <Campo id="senha" label="Senha" type="password" autoComplete="current-password" erro={errors.senha?.message} {...register("senha")} />
 
                 <button type="submit" disabled={isSubmitting}
-                    className="w-full cursor-pointer rounded-xl bg-teal-900 px-4 py-3 font-bold text-white transition hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-50">
+                    className="button-primary w-full">
                     {isSubmitting ? "Entrando..." : "Entrar"}
                 </button>
             </form>
 
             {aviso && (
-                <p role="status" className={`mt-4 text-sm ${aviso.ok ? "text-teal-700" : "text-rose-600"}`}>{aviso.mensagem}</p>
+                <p role="status" className={`mt-4 rounded-xl p-3 text-sm ${aviso.ok ? "bg-emerald-50 text-emerald-800" : "bg-rose-50 text-rose-700"}`}>{aviso.mensagem}</p>
             )}
         </>
     );

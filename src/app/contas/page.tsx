@@ -114,12 +114,13 @@ export default function ContasPage() {
 
     return (
         <>
-            <section className="flex flex-wrap items-end justify-between gap-6 rounded-3xl bg-gradient-to-br from-teal-900 to-teal-700 p-5 text-white shadow-sm">
+            {/* o total ganha destaque sem depender de um gradiente forte. */}
+            <section className="flex flex-wrap items-end justify-between gap-6 rounded-2xl bg-[#123f4c] p-5 text-white shadow-sm sm:p-6">
                 <h1 className="text-3xl font-extrabold">Minhas contas</h1>
 
                 <div className="sm:text-right">
-                    <p className="mt-6 text-sm text-white/75">Contas a pagar</p>
-                    <p className="text-3xl font-extrabold">
+                    <p className="mt-2 text-sm text-emerald-100 sm:mt-6">Contas a pagar</p>
+                    <p className="text-3xl font-extrabold text-emerald-300">
                         {contasAPagar.toLocaleString("pt-BR", {
                             style: "currency",
                             currency: "BRL"
@@ -128,15 +129,15 @@ export default function ContasPage() {
                 </div>
             </section>
 
-            <div className="mb-3 mt-10 flex items-center gap-2">
-                <h2 className="text-lg font-bold text-teal-950">Contas</h2>
+            <div className="mb-3 mt-8 flex items-center justify-between gap-3 sm:mt-10">
+                <h2 className="text-lg font-bold text-slate-900">Contas</h2>
 
                 <button
                     type="button"
-                    aria-label="Adicionar Conta"
+                    aria-label="Adicionar conta"
                     onClick={() => {setContaSelecionada(null); setMostrarFormulario(true);}}
                     disabled={carregando || Boolean(erro) || acaoEmAndamento || mostrarFormulario}
-                    className="cursor-pointer rounded-lg p-1 text-teal-800 hover:text-teal-600 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="grid size-10 cursor-pointer place-items-center rounded-xl border border-emerald-100 bg-white text-emerald-800 shadow-sm transition hover:bg-emerald-50 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                     <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
                         <path d="M12 5v14M5 12h14"/>
@@ -168,15 +169,15 @@ export default function ContasPage() {
                 />
             )}
 
-            {erroAcao && <p role="alert" className="text-red-600">{erroAcao}</p>}
-            {acaoEmAndamento && <p role="status">Atualizando conta...</p>}
+            {erroAcao && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm text-rose-700">{erroAcao}</p>}
+            {acaoEmAndamento && <p role="status" className="text-sm text-slate-600">Atualizando conta...</p>}
 
-            {carregando && <p>Carregando contas...</p>}
+            {carregando && <p role="status" className="text-sm text-slate-600">Carregando contas...</p>}
 
-            {erro && <p className="text-red-600">{erro}</p>}
+            {erro && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm text-rose-700">{erro}</p>}
 
             {!carregando && !erro && contas.length === 0 && (
-                <p>Nenhuma conta cadastrada.</p>
+                <p className="rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center text-sm text-slate-500">Nenhuma conta cadastrada.</p>
             )}
 
             {!carregando && !erro && (

@@ -91,7 +91,7 @@ export default function Tutorial({ open, onOpenChange, trigger, triggerClassName
                             <span
                                 key={index}
                                 className={`h-1.5 flex-1 rounded-full transition-colors ${
-                                    index <= etapaAtual ? 'bg-teal-700' : 'bg-slate-200'
+                                    index <= etapaAtual ? 'bg-emerald-700' : 'bg-slate-200'
                                 }`}
                                 aria-hidden="true"
                             />
@@ -121,7 +121,7 @@ export default function Tutorial({ open, onOpenChange, trigger, triggerClassName
                         type="button"
                         variant="outline"
                         size="default"
-                        className="mb-2 h-9 border-slate-300 bg-white px-4 text-teal-950 hover:border-teal-200 hover:bg-teal-50 hover:text-teal-950 disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400"
+                        className="mb-2 h-9 border-slate-300 bg-white px-4 text-slate-800 hover:border-emerald-200 hover:bg-emerald-50 hover:text-slate-900 disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400"
                         onClick={() => setEtapaAtual((etapa) => Math.max(0, etapa - 1))}
                         disabled={etapaAtual === 0}
                     >
@@ -130,7 +130,7 @@ export default function Tutorial({ open, onOpenChange, trigger, triggerClassName
                     <Button
                         type="button"
                         size="default"
-                        className="mb-2 h-9 bg-teal-900 px-4 text-lime-300 hover:bg-teal-800 hover:text-lime-200"
+                        className="mb-2 h-9 bg-emerald-700 px-4 text-white hover:bg-emerald-800"
                         onClick={avancar}
                     >
                         {ultimaEtapa ? 'Concluir' : 'Próxima'}

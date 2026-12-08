@@ -173,10 +173,10 @@ async function aoEnviar(dados: ContaFixaFormData) {
     }
 }
 return (
-        <form onSubmit={handleSubmit(aoEnviar)} noValidate className="space-y-4">
+        <form onSubmit={handleSubmit(aoEnviar)} noValidate className="surface-card space-y-4 p-5 sm:p-6">
 
             <div>
-                <label htmlFor="nome" className="mb-1 block text-sm font-semibold text-teal-950">
+                <label htmlFor="nome" className="mb-1 block text-sm font-semibold text-slate-800">
                     Nome da conta
                 </label>
 
@@ -185,7 +185,7 @@ return (
                     type="text"
                     placeholder="Ex.: Cagepa"
                     {...register("nome")}
-                    className="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-slate-800 outline-none focus:ring-2 focus:ring-teal-700"
+                    className="form-control"
                 />
 
                 {errors.nome && (
@@ -196,7 +196,7 @@ return (
             </div>
 
             <div>
-                <label htmlFor="valor" className="mb-1 block text-sm font-semibold text-teal-950">
+                <label htmlFor="valor" className="mb-1 block text-sm font-semibold text-slate-800">
                     Valor
                 </label>
 
@@ -219,7 +219,7 @@ return (
                                 setValue("valor", formatarValorBR(resultado.data), { shouldValidate: true });
                             }
                         }}
-                        className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-12 pr-4 text-slate-800 outline-none transition hover:border-teal-500 focus:border-teal-700 focus:ring-2 focus:ring-teal-700"
+                        className="form-control with-prefix"
                     />
                 </div>
 
@@ -231,7 +231,7 @@ return (
             </div>
 
             <div>
-                <label htmlFor="vencimento" className="mb-1 block text-sm font-semibold text-teal-950">
+                <label htmlFor="vencimento" className="mb-1 block text-sm font-semibold text-slate-800">
                     Data de vencimento
                 </label>
 
@@ -247,14 +247,12 @@ return (
                         aria-invalid={errors.vencimento ? true : undefined}
                         aria-describedby={errors.vencimento ? "vencimento-erro" : undefined}
                         onClick={alternarCalendario}
-                        className={`flex w-full items-center justify-between rounded-xl border bg-white px-4 py-2.5 text-left outline-none transition hover:border-teal-500 focus:border-teal-700 focus:ring-2 focus:ring-teal-700 ${
-                            errors.vencimento ? "border-rose-400" : "border-slate-300"
-                        }`}
+                        className="form-control flex items-center justify-between text-left"
                     >
                         <span className={vencimento ? "text-slate-800" : "text-slate-400"}>
                             {formatarDataBR(vencimento) || "Selecionar data"}
                         </span>
-                        <svg className="h-5 w-5 text-teal-800" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                        <svg className="h-5 w-5 text-emerald-800" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                             <rect x="3" y="5" width="18" height="16" rx="2"/>
                             <path d="M16 3v4M8 3v4M3 11h18"/>
                         </svg>
@@ -272,14 +270,14 @@ return (
                                     type="button"
                                     aria-label="Mês anterior"
                                     onClick={() => setMesExibido(new Date(anoExibido, mesExibidoIndex - 1, 1))}
-                                    className="grid h-8 w-8 place-items-center rounded-full text-teal-800 transition hover:bg-teal-50 focus:outline-none focus:ring-2 focus:ring-teal-700"
+                                    className="grid h-8 w-8 place-items-center rounded-full text-emerald-800 transition hover:bg-emerald-50 focus:outline-none focus:ring-2 focus:ring-emerald-700"
                                 >
                                     <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                                         <path d="m15 18-6-6 6-6"/>
                                     </svg>
                                 </button>
 
-                                <p aria-live="polite" className="text-sm font-bold text-teal-950">
+                                <p aria-live="polite" className="text-sm font-bold text-slate-900">
                                     {tituloMesFormatado}
                                 </p>
 
@@ -287,7 +285,7 @@ return (
                                     type="button"
                                     aria-label="Próximo mês"
                                     onClick={() => setMesExibido(new Date(anoExibido, mesExibidoIndex + 1, 1))}
-                                    className="grid h-8 w-8 place-items-center rounded-full text-teal-800 transition hover:bg-teal-50 focus:outline-none focus:ring-2 focus:ring-teal-700"
+                                    className="grid h-8 w-8 place-items-center rounded-full text-emerald-800 transition hover:bg-emerald-50 focus:outline-none focus:ring-2 focus:ring-emerald-700"
                                 >
                                     <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                                         <path d="m9 18 6-6-6-6"/>
@@ -319,12 +317,12 @@ return (
                                             aria-label={new Intl.DateTimeFormat("pt-BR", { dateStyle: "full" }).format(data)}
                                             aria-pressed={selecionada}
                                             onClick={() => selecionarData(data)}
-                                            className={`mx-auto grid h-8 w-8 place-items-center rounded-full text-xs transition focus:outline-none focus:ring-2 focus:ring-teal-700 ${
+                                            className={`mx-auto grid h-8 w-8 place-items-center rounded-full text-xs transition focus:outline-none focus:ring-2 focus:ring-emerald-700 ${
                                                 selecionada
-                                                    ? "bg-teal-900 font-bold text-white hover:bg-teal-800"
+                                                    ? "bg-emerald-700 font-bold text-white hover:bg-emerald-800"
                                                     : hoje
-                                                        ? "font-bold text-teal-900 ring-1 ring-teal-700 hover:bg-teal-50"
-                                                        : "text-slate-700 hover:bg-teal-50 hover:text-teal-900"
+                                                        ? "font-bold text-emerald-900 ring-1 ring-emerald-700 hover:bg-emerald-50"
+                                                        : "text-slate-700 hover:bg-emerald-50 hover:text-emerald-900"
                                             }`}
                                         >
                                             {dia}
@@ -337,7 +335,7 @@ return (
                                 <button
                                     type="button"
                                     onClick={() => selecionarData(new Date())}
-                                    className="rounded-lg px-2 py-1 text-xs font-bold text-teal-800 transition hover:bg-teal-50"
+                                    className="rounded-lg px-2 py-1 text-xs font-bold text-emerald-800 transition hover:bg-emerald-50"
                                 >
                                     Hoje
                                 </button>
@@ -357,7 +355,7 @@ return (
                 <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="rounded-xl bg-teal-900 px-5 py-3 font-bold text-white transition hover:bg-teal-800 disabled:opacity-50"
+                    className="button-primary"
                 >
                     {isSubmitting
                         ? "Salvando..."
@@ -370,7 +368,7 @@ return (
                     <button
                         type="button"
                         onClick={onCancelar}
-                        className="rounded-xl border border-slate-300 px-5 py-3 font-bold text-slate-700 hover:bg-slate-100"
+                        className="button-secondary"
                     >
                         Cancelar
                     </button>
@@ -380,7 +378,7 @@ return (
             {aviso && (
                 <p
                     role="status"
-                    className={aviso.ok ? "text-teal-700" : "text-rose-600"}
+                    className={`rounded-xl p-3 text-sm ${aviso.ok ? "bg-emerald-50 text-emerald-800" : "bg-rose-50 text-rose-700"}`}
                 >
                     {aviso.mensagem}
                 </p>

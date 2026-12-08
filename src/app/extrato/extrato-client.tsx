@@ -47,10 +47,11 @@ export default function BancosClient() {
     // a tela permanece disponível enquanto os dados carregam ou falham, para que o erro não esconda o botão de importar.
     return (
         <>
-            <section className="flex flex-wrap items-end justify-between gap-6 rounded-3xl bg-gradient-to-br from-teal-900 to-teal-700 p-5 text-white shadow-sm">
+            {/* o cabeçalho usa o mesmo contraste das outras telas financeiras. */}
+            <section className="flex flex-wrap items-end justify-between gap-6 rounded-2xl bg-[#123f4c] p-5 text-white shadow-sm sm:p-6">
                 <h1 className="text-3xl font-extrabold">Meu extrato</h1>
                 <div className="sm:text-right">
-                    <p className="mt-6 text-sm text-white/75">Balanço do mês</p>
+                    <p className="mt-2 text-sm text-emerald-100 sm:mt-6">Balanço do mês</p>
                     {/* o traço evita apresentar zero como se fosse o total real enquanto os dados não estão disponíveis. */}
                     <p className="text-3xl font-extrabold">{error || isLoading ? "—" : balanco.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</p>
                 </div>
@@ -65,22 +66,22 @@ export default function BancosClient() {
             )}
 
             <div className="mb-3 mt-10 flex items-center gap-2">
-                <h2 className="text-lg font-bold text-teal-950">Movimentações</h2>
+                <h2 className="text-lg font-bold text-slate-900">Movimentações</h2>
                 {/* o texto visível deixa claro onde importar; o label abre o seletor do input oculto. */}
-                <label htmlFor="uploadExtrato" className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-teal-50 px-3 py-2 text-sm font-semibold text-teal-800 hover:bg-teal-100">
+                <label htmlFor="uploadExtrato" className="button-secondary cursor-pointer text-sm">
                     <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg>
                     Importar CSV
                 </label>
                 <input type="file" id="uploadExtrato" accept=".csv" className="hidden" onChange={handleUpload} disabled={uploadExtratoMutation.isPending}/>
                 {extratos.length !== 0 && (
-                    <button type="button" aria-label="Remover" onClick={handleDelete} disabled={deleteExtratoMutation.isPending} className="cursor-pointer rounded-lg p-1 text-teal-800  hover:text-teal-600 disabled:cursor-not-allowed disabled:opacity-50">
+                    <button type="button" aria-label="Remover" onClick={handleDelete} disabled={deleteExtratoMutation.isPending} className="grid size-10 cursor-pointer place-items-center rounded-xl text-slate-500 transition hover:bg-rose-50 hover:text-rose-700 disabled:cursor-not-allowed disabled:opacity-50">
                         <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4h6v3"/></svg>
                     </button>
                 )}
             </div>
             
             {/* só mostramos a lista vazia após uma consulta bem-sucedida; falha de leitura não significa extrato vazio. */}
-            {!isLoading && !error && extratos.length === 0 ? (<p className="mt-4 text-gray-500">Ops! Não há nenhuma movimentação para exibir. Faça o upload de um extrato Nubank no formato .csv</p>) : null}
+            {!isLoading && !error && extratos.length === 0 ? (<p className="surface-card mt-4 p-5 text-sm text-slate-500">Ops! Não há nenhuma movimentação para exibir. Faça o upload de um extrato Nubank no formato .csv</p>) : null}
             {!error && extratos.length > 0 && (<>
                 <ul className="space-y-2">
                     {extratos.map((extrato) => (

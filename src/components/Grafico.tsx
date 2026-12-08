@@ -72,12 +72,12 @@ export default function Grafico({ extratos, faturas }: GraficoProps) {
         <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={dados} margin={{ top: 8, right: 8, bottom: 8, left: 8 }}>
-                    <CartesianGrid stroke="#e2e8f0" strokeDasharray="3 3" vertical={false} />
+                    <CartesianGrid stroke="#e5edef" strokeDasharray="3 3" vertical={false} />
                     <XAxis
                         dataKey="data"
                         tickFormatter={formatarData}
                         tick={{ fill: '#64748b', fontSize: 12 }}
-                        axisLine={{ stroke: '#cbd5e1' }}
+                        axisLine={{ stroke: '#d5e0e3' }}
                         tickLine={false}
                         label={{ value: 'Data', position: 'insideBottom', offset: -4, fill: '#64748b', fontSize: 12 }}
                     />
@@ -98,7 +98,7 @@ export default function Grafico({ extratos, faturas }: GraficoProps) {
                         type="monotone"
                         dataKey="balanco"
                         name="Balanço"
-                        stroke="#056669ff"
+                        stroke="#16765f"
                         strokeWidth={3}
                         dot={false}
                         activeDot={false}
@@ -107,7 +107,7 @@ export default function Grafico({ extratos, faturas }: GraficoProps) {
                         type="monotone"
                         dataKey="fatura"
                         name="Fatura"
-                        stroke="#05bd8cff"
+                        stroke="#3282a0"
                         strokeWidth={3}
                         dot={false}
                         activeDot={false}
