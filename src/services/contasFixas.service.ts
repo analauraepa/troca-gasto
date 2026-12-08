@@ -4,6 +4,10 @@ import type { Conta } from "@/types/contaFixa.type";
 
 type DadosContaFixa = Pick<Conta, "nome" | "valor" | "vencimento">;
 
+//Neste arquivo são definidas as funções que interagem com a tabela "contas_fixas" do supabase.
+//Aqui basicamente são definidas as funções de CRUD (Create, Read, Update, Delete),
+// além de uma função para alterar o estado de pagamento da conta fixa.
+
 //lista as contas do usuário logado
 export async function listaContasFixas(): Promise<Conta[]> {
     const supabase = createClient();

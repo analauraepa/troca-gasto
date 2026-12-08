@@ -3,7 +3,6 @@
 import { useQuery } from "@tanstack/react-query";
 
 import { getFatura } from "@/services/fatura.service";
-import { loginTestUser } from "@/config/test-user";
 
 export const faturaKey = ['faturas'];
 
@@ -12,7 +11,6 @@ export function useFatura() {
         queryKey: faturaKey,
 
         queryFn: async () => {
-            await loginTestUser();
             const fatura = await getFatura();
             return fatura?.records ?? [];
         }

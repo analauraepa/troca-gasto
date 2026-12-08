@@ -4,31 +4,98 @@
 import { useEffect, useState } from "react";
 import type { Conta } from "@/types/contaFixa.type";
 import ContaCard from "@/components/ContaCard";
-import { listaContasFixas } from "@/services/contasFixas.service";
+import { createClient } from "@/lib/client";
+import {
+    alterarPagamentoContaFixa,
+    excluirContaFixa,
+    listaContasFixas
+} from "@/services/contasFixas.service";
 import FormContaFixa from "@/components/FormContaFixa";
+import { useRouter } from "next/navigation";
 
 export default function ContasPage() {
+    const router = useRouter();
     const [contas, setContas] = useState<Conta[]>([]);
     const [carregando, setCarregando] = useState(true);
     const [erro, setErro] = useState("");
+    const [erroAcao, setErroAcao] = useState("");
+    const [acaoEmAndamento, setAcaoEmAndamento] = useState(false);
     const [mostrarFormulario, setMostrarFormulario] = useState(false);
+    const [contaSelecionada, setContaSelecionada] = useState<Conta | null>(null);
 
     useEffect(() => {
+        let cancelled = false;
+
         async function carregarContas() {
+            let redirecionando = false;
+
             try {
                 setErro("");
+
+                const { data: { session }, error: erroSessao } = await createClient().auth.getSession();
+
+                if (erroSessao) throw erroSessao;
+
+                if (!session) {
+                    redirecionando = true;
+                    router.replace(`/login?next=${encodeURIComponent("/contas")}`);
+                    return;
+                }
+
                 const dados = await listaContasFixas();
-                setContas(dados);
+                if (!cancelled) setContas(dados);
             } catch (error) {
                 console.error(error);
-                setErro("Não foi possível carregar suas contas.");
+                if (!cancelled) setErro("Não foi possível carregar suas contas.");
             } finally {
-                setCarregando(false);
+                if (!cancelled && !redirecionando) setCarregando(false);
             }
         }
 
-        carregarContas();
-    }, []);
+        void carregarContas();
+
+        return () => {
+            cancelled = true;
+        };
+    }, [router]);
+
+    async function handleExcluir(conta: Conta) {
+        if (!window.confirm(`Deseja excluir a conta "${conta.nome}"?`)) return;
+
+        setErroAcao("");
+        setAcaoEmAndamento(true);
+
+        try {
+            await excluirContaFixa(conta.id);
+            setContas((contasAtuais) =>
+                contasAtuais.filter((contaAtual) => contaAtual.id !== conta.id)
+            );
+        } catch (error) {
+            console.error(error);
+            setErroAcao("Não foi possível excluir a conta. Tente novamente.");
+        } finally {
+            setAcaoEmAndamento(false);
+        }
+    }
+
+    async function handleAlternarPagamento(conta: Conta) {
+        setErroAcao("");
+        setAcaoEmAndamento(true);
+
+        try {
+            const contaAtualizada = await alterarPagamentoContaFixa(conta.id, !conta.paga);
+            setContas((contasAtuais) =>
+                contasAtuais.map((contaAtual) =>
+                    contaAtual.id === contaAtualizada.id ? contaAtualizada : contaAtual
+                )
+            );
+        } catch (error) {
+            console.error(error);
+            setErroAcao("Não foi possível atualizar o pagamento. Tente novamente.");
+        } finally {
+            setAcaoEmAndamento(false);
+        }
+    }
 
     const contasAPagar = contas
         .filter((conta) => !conta.paga)
@@ -56,7 +123,8 @@ export default function ContasPage() {
                 <button
                     type="button"
                     aria-label="Adicionar Conta"
-                    onClick={() => setMostrarFormulario(true)}
+                    onClick={() => {setContaSelecionada(null); setMostrarFormulario(true);}}
+                    disabled={carregando || Boolean(erro) || acaoEmAndamento || mostrarFormulario}
                     className="cursor-pointer rounded-lg p-1 text-teal-800 hover:text-teal-600 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                     <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
@@ -65,12 +133,32 @@ export default function ContasPage() {
                 </button>
             </div>
 
-            {mostrarFormulario && (<FormContaFixa onSucesso = {(novaConta) => {setContas((contasAtuais) => [...contasAtuais, novaConta]);
-                setMostrarFormulario(false);
-            }}
-            onCancelar={() => setMostrarFormulario(false)}
-            />
+            {mostrarFormulario && (
+                <FormContaFixa
+                    conta={contaSelecionada}
+                    onSucesso={(contaSalva) => {
+                        if (contaSelecionada) {
+                            setContas((contasAtuais) =>
+                                contasAtuais.map((conta) =>
+                                    conta.id === contaSalva.id ? contaSalva : conta
+                                )
+                            );
+                        } else {
+                            setContas((contasAtuais) => [...contasAtuais, contaSalva]);
+                        }
+
+                        setMostrarFormulario(false);
+                        setContaSelecionada(null);
+                    }}
+                    onCancelar={() => {
+                        setMostrarFormulario(false);
+                        setContaSelecionada(null);
+                    }}
+                />
             )}
+
+            {erroAcao && <p role="alert" className="text-red-600">{erroAcao}</p>}
+            {acaoEmAndamento && <p role="status">Atualizando conta...</p>}
 
             {carregando && <p>Carregando contas...</p>}
 
@@ -83,7 +171,12 @@ export default function ContasPage() {
             {!carregando && !erro && (
                 <ul className="mt-6 space-y-3">
                     {contas.map((conta) => (
-                        <ContaCard key={conta.id} {...conta} />
+                    <ContaCard key={conta.id} conta={conta} onEditar={(conta) => {setContaSelecionada(conta); setMostrarFormulario(true);
+                        }}
+                        onExcluir={handleExcluir}
+                        onAlternarPagamento={handleAlternarPagamento}
+                        desabilitado={acaoEmAndamento || mostrarFormulario}
+                    />
                     ))}
                 </ul>
             )}

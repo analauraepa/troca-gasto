@@ -1,3 +1,4 @@
+//Definição da interface de Conta
 export interface Conta {
   id: number;
   nome: string;
