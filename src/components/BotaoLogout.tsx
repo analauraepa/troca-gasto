@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -22,7 +23,6 @@ export default function BotaoLogout() {
   }
 
   return (
-
     <button
       type="button"
       onClick={aoClicar}

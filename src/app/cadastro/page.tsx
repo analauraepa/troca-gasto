@@ -12,6 +12,7 @@ export default function CadastroPage(){
       <p className="mb-6 mt-1 text-sm text-slate-600">
         Cadastre-se para acompanhar suas finanças no Troca-Gasto.
       </p>
+
       <CadastroForm />
       {/* este link facilita a troca para login quando a pessoa já possui uma conta. */}
       <p className="mt-6 text-center text-sm text-slate-600">

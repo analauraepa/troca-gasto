@@ -1,21 +1,28 @@
 'use client'
 
 import Link from "next/link";
+import { useQuery } from "@tanstack/react-query";
 
 import { useExtrato } from '@/hooks/useExtrato';
 import { useFatura } from '@/hooks/useFatura';
 import Grafico from '@/components/Grafico';
-
-import contasJson from "@/data/contas.data.json";
-import type { Conta } from "@/types/conta.type";
-
-const contas: Conta[] = contasJson;
+import { listaContasFixas } from "@/services/contasFixas.service";
 
 export default function ResumoPage() {
     const { data: extratos = [], isLoading: loadingExtrato } = useExtrato();
     const { data: faturas = [], isLoading: loadingFatura } = useFatura();
+    // a lista vem do supabase, como na página de contas; staleTime zero pede uma atualização ao voltar ao resumo.
+    const {
+        data: contasFixas = [],
+        isLoading: loadingContas,
+        error: erroContas,
+    } = useQuery({
+        queryKey: ["contas-fixas"],
+        queryFn: listaContasFixas,
+        staleTime: 0,
+    });
 
-    if (loadingExtrato || loadingFatura) {
+    if (loadingExtrato || loadingFatura || loadingContas) {
         return <p>Carregando...</p>
     }
 
@@ -26,6 +33,10 @@ export default function ResumoPage() {
     const saidas = extratos.filter((extrato) => extrato.valor < 0).reduce((acc,extrato) => acc + extrato.valor, 0)
 
     const faturasMes = faturas.reduce((acc,fatura) => acc + fatura.valor, 0);
+    // o cartão se chama "contas a pagar", então soma apenas contas que ainda não foram marcadas como pagas.
+    const contasAPagar = contasFixas
+        .filter((conta) => !conta.paga)
+        .reduce((acc, conta) => acc + conta.valor, 0);
 
     return (
         <>
@@ -63,10 +74,20 @@ export default function ResumoPage() {
 
                     <Link href="/contas" className="rounded-3xl bg-white p-5 ring-1 ring-slate-200 transition hover:ring-teal-700 sm:p-6">
                         <h2 className="font-bold text-teal-950">Contas a pagar</h2>
-                        <p className="mt-3 text-2xl font-extrabold text-teal-900 sm:text-3xl">{contas.filter((conta) => conta.pago === false).reduce((acc,conta) => acc + conta.valor,0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</p>
+                        <p className="mt-3 text-2xl font-extrabold text-teal-900 sm:text-3xl">
+                            {erroContas ? "—" : contasAPagar.toLocaleString("pt-BR", {
+                                style: "currency",
+                                currency: "BRL"
+                            })}
+                        </p>
                     </Link>
                 </aside>
             </div>
+            {erroContas && (
+                <p role="alert" className="mt-4 text-sm text-rose-700">
+                    Não foi possível atualizar o total das contas fixas.
+                </p>
+            )}
         </>
     );
 }
