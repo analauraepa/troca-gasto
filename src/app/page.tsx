@@ -4,6 +4,7 @@ import Link from "next/link";
 
 import { useExtrato } from '@/hooks/useExtrato';
 import { useFatura } from '@/hooks/useFatura';
+import Grafico from '@/components/Grafico';
 
 import contasJson from "@/data/contas.data.json";
 import type { Conta } from "@/types/conta.type";
@@ -37,52 +38,9 @@ export default function ResumoPage() {
             </section>
 
             <div className="mt-6 grid gap-6 lg:grid-cols-3">
-                {/* Gráfico mockado */}
                 <section className="hidden rounded-3xl bg-white p-6 ring-1 ring-slate-200 md:block lg:col-span-2">
                     <h2 className="mb-5 font-bold text-teal-950">Entradas, saídas e fatura</h2>
-                    <div
-                        className="relative h-72 border-b border-slate-300"
-                        style={{ backgroundImage: "repeating-linear-gradient(to top,transparent 0,transparent calc(12.5% - 1px),#e2e8f0 calc(12.5% - 1px),#e2e8f0 12.5%)" }}
-                    >
-                        <div className="absolute inset-0 flex items-end">
-                            <div className="flex h-full flex-1 items-end justify-center gap-1">
-                                <div className="w-5 rounded-t bg-emerald-400 sm:w-7" style={{ height: "37%" }}/>
-                                <div className="w-5 rounded-t bg-rose-400 sm:w-7" style={{ height: "75%" }}/>
-                            </div>
-                            <div className="flex h-full flex-1 items-end justify-center gap-1">
-                                <div className="w-5 rounded-t bg-emerald-400 sm:w-7" style={{ height: "62%" }}/>
-                                <div className="w-5 rounded-t bg-rose-400 sm:w-7" style={{ height: "37%" }}/>
-                            </div>
-                            <div className="flex h-full flex-1 items-end justify-center gap-1">
-                                <div className="w-5 rounded-t bg-emerald-400 sm:w-7" style={{ height: "12%" }}/>
-                                <div className="w-5 rounded-t bg-rose-400 sm:w-7" style={{ height: "25%" }}/>
-                            </div>
-                            <div className="flex h-full flex-1 items-end justify-center gap-1">
-                                <div className="w-5 rounded-t bg-emerald-400 sm:w-7" style={{ height: "75%" }}/>
-                                <div className="w-5 rounded-t bg-rose-400 sm:w-7" style={{ height: "25%" }}/>
-                            </div>
-                            <div className="flex h-full flex-1 items-end justify-center gap-1">
-                                <div className="w-5 rounded-t bg-emerald-400 sm:w-7" style={{ height: "25%" }}/>
-                                <div className="w-5 rounded-t bg-rose-400 sm:w-7" style={{ height: "37%" }}/>
-                            </div>
-                            <div className="flex h-full flex-1 items-end justify-center gap-1">
-                                <div className="w-5 rounded-t bg-emerald-400 sm:w-7" style={{ height: "37%" }}/>
-                                <div className="w-5 rounded-t bg-rose-400 sm:w-7" style={{ height: "75%" }}/>
-                            </div>
-                            <div className="flex h-full flex-1 items-end justify-center gap-1">
-                                <div className="w-5 rounded-t bg-emerald-400 sm:w-7" style={{ height: "37%" }}/>
-                                <div className="w-5 rounded-t bg-rose-400 sm:w-7" style={{ height: "75%" }}/>
-                            </div>
-                        </div>
-                        <svg className="absolute inset-0 h-full w-full" viewBox="0 0 700 200" preserveAspectRatio="none" aria-hidden="true">
-                            <polyline points="50,125 150,50 250,110 350,0 450,100 550,45 650,100" fill="none" stroke="#134e4a" strokeWidth="3" strokeLinejoin="round" vectorEffect="non-scaling-stroke"/>
-                        </svg>
-                    </div>
-                    <ul className="mt-5 flex flex-wrap gap-x-8 gap-y-2 text-sm font-medium text-slate-600">
-                        <li className="flex items-center gap-2"><span className="h-3 w-3 rounded-sm bg-emerald-400"/>Entradas</li>
-                        <li className="flex items-center gap-2"><span className="h-3 w-3 rounded-sm bg-rose-400"/>Saídas</li>
-                        <li className="flex items-center gap-2"><span className="h-1 w-4 rounded bg-teal-900"/>Fatura</li>
-                    </ul>
+                    <Grafico extratos={extratos} faturas={faturas} />
                 </section>
 
                 <aside className="grid grid-cols-2 gap-3 lg:flex lg:flex-col lg:gap-4">
