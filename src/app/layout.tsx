@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
-import { Manrope } from "next/font/google";
+import { Manrope, Geist } from "next/font/google";
 import Link from "next/link";
 import Nav from "../components/Nav";
 import "./globals.css";
 import QueryProvider from '@/providers/QueryProvider';
+import { cn } from "@/lib/utils";
+
+const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 const manrope = Manrope({
     variable: "--font-manrope",
@@ -17,7 +20,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
     return (
-        <html lang="pt-BR" className={`${manrope.variable} h-full antialiased`}>
+        <html lang="pt-BR" className={cn("h-full", "antialiased", manrope.variable, "font-sans", geist.variable)}>
             <body className="flex min-h-full flex-col bg-slate-100 font-[family-name:var(--font-manrope)] text-slate-800">
                 <header className="border-b border-slate-200 bg-white">
                     <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-5 sm:py-4">
