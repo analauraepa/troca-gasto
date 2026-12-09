@@ -10,7 +10,6 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
-  partialPrefetching: true,
   turbopack: {
     rules: {
       "*.css": {
