@@ -6,6 +6,7 @@ import { Manrope, Geist } from "next/font/google";
 import "./globals.css";
 import QueryProvider from '@/providers/QueryProvider';
 import { cn } from "@/lib/utils";
+import GuardaDeRotas from "@/components/GuardaDeRotas";
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
@@ -28,7 +29,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 <Cabecalho />
 
                 <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-                    <QueryProvider>{children}</QueryProvider>
+                    <QueryProvider>
+                        <GuardaDeRotas>{children}</GuardaDeRotas>
+                    </QueryProvider>
                 </main>
             </body>
         </html>
