@@ -4,7 +4,7 @@
 
 O sistema exibe um panorama geral das finanças do usuário, incluindo movimentações no saldo da conta, compras no cartão e contas a pagar.
 
-![dahshboard](public/dashboard.png)
+![dahshboard](public/passo4.png)
 
 ## Pré-requisitos
 

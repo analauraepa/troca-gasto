@@ -23,22 +23,22 @@ type TutorialProps = {
 
 const etapas = [
     {
-        src: '/step1.png',
+        src: '/passo1.png',
         alt: 'Tutorial: primeira etapa',
         legenda: 'Comece adicionando um extrato na aba "Extrato". Certifique-se de que é um extrato Nubank no formato .csv',
     },
     {
-        src: '/step2.png',
+        src: '/passo2.png',
         alt: 'Tutorial: segunda etapa',
         legenda: 'Você também pode fazer o upload de uma fatura na aba "Fatura". Certifique-se de que é uma fatura Nubank no formato .csv',
     },
     {
-        src: '/step3.png',
+        src: '/passo3.png',
         alt: 'Tutorial: terceira etapa',
         legenda: 'Na aba "Contas", é possível adicionar contas fixas como água, luz e internet.',
     },
     {
-        src: '/step4.png',
+        src: '/passo4.png',
         alt: 'Tutorial: quarta etapa',
         legenda: 'Agora você pode conferir uma visão geral das suas finanças na página inicial!',
     },
