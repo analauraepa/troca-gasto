@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   basePath: isGithubPages ? "/troca-gasto" : undefined,
   assetPrefix: isGithubPages ? "/troca-gasto" : undefined,
+  env: {
+    NEXT_PUBLIC_BASE_PATH: isGithubPages ? "/troca-gasto" : "",
+  },
   images: {
     unoptimized: true,
   },
